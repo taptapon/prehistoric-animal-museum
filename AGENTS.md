@@ -359,6 +359,20 @@ Sketchfab 穷尽（≥15 组检索词、候选全目检）后仍无合规活体�
 - **TTS**：两语一次过自动门（zh 15.58s / en 14.13s），全程约 6 分钟；听审走 tiger 案委托先例（owner 在结构化提问中回「委托你确认」，narration-rights.txt 引用原话记录）。
 - **全程约 1.5 小时**（含定标准、15 组史前检索、三候选下载对比、减面、截图派生、双语内容、TTS、全链验证），符合 §10 基线。
 
+### 12.4 案例追加：woolly-rhinoceros + deinonychus + archelon + dunkleosteus（2026-11-29，四动物批量）
+
+- **背景**：用户点名「增加新动物推荐」，按生态位缺口分析（51 只馆藏：恐龙 17/天空 8/海洋 12/冰河期 4）给出 4 只候选并获「全做」。新坑与先例如下。
+- **四只批量流水线**：tiger+rabbit 双只先例扩展到四只，模型检索→归一化→截图→内容→TTS 全程按阶段批量推进（一次 TTS driver 跑 8 段、一次 derive 脚本派生 12 张图、一个 provenance/LICENSES 生成器喂四只），单提交直上生产。全程约 2.5 小时。
+- **`run init` 以 cwd 为仓根（新坑）**：在 `tools/animal-onboarding/` 目录里跑会把脚手架建进工具目录——必须**从仓根**跑 `node --import tsx tools/animal-onboarding/src/cli.ts run init <id> --source <path>`（qa 同理，§11.6 已有）。
+- **GLB metallic 修补器必须块遍历式（hippo 案 v1 的雷）**：v1 假设「12 字节头 + JSON 块 + BIN 块」且从固定偏移 28 读 binLen——偏移 28 落在 JSON 数据里，读出垃圾长度把模型写坏（vite 日志症状：`THREE.GLTFLoader: Couldn't load texture blob:...`，页面渲染成纯色三角）。v2（`deinonychus-recon/working/fix-metallic-v2.mjs`）逐块遍历、只替换 JSON 块、其余块原样保留，通用安全。
+- **鳍肢类 targetLength 补偿**：缩放器按**最长边**算 uniform scale（`normalize_animal.py` `longest = max(size)`）——海龟鳍肢展宽 > 体长时，设 targetLength=体长会让体长缩水（实测 4.6m 目标只到 3.95m）。修法：targetLength = 期望体长 × (展宽/体长)，归一化后用 boundsMax 核对。
+- **tailAxisSign 必须渲染实证**：披毛犀按 hippo 先例猜 `'x' + -1`，渲染发现尾在 +X（sign 应为 +1）。先例只能当先验，landmarks + 五角度渲染才是准绳。
+- **TTS 台词预算实测校准**：zh ≈ 0.31s/字、en ≈ 0.42s/词（与 boa 系数吻合）。初稿按此压台词后 **8/8 段一次过自动门**（zh 12.2–13.4s / en 12.3–14.9s，门 8–18s）——先压后生成，零返工。
+- **en 脚本保真度校验**：中英混查时注意 zh 句间无空格、en 句间有空格——TTS driver 的 script 文本与 content sentences 用 join 规则不同（zh join('')、en join(' ')），比对前先归一化空白，否则假阳性。
+- **prerender 测试预算随馆藏线性缩放**：`tests/prerender-document.test.ts` 是全站 SSR（2 语 × N 只详情页），55 只时 15s 超时（51 只时通过）——预算提到 60s（断言不动，不属降门禁）。以后每加一批动物留意此门。
+- **TTS runtime 驱动脚本位置**：driver 放 `<id>-recon/working/` 时 `parents[3]` 要改成 `parents[4]`（多一层目录）。
+- **四只模型档案**：woolly-rhinoceros = anton890304 CC BY 4.0（无 rig 无动画、最干净、低头吃草原姿态）；deinonychus = nobilishornet CC BY 4.0（带 rig + 1 源动画 rig-strip、metallic 默认值修补、写实带羽科学复原）；archelon / dunkleosteus = Dinoraul（SammyTheCitipati）CC BY 4.0（静态 skin 无动画、材质显式 metallic 0、flipper-swim）。背景复用：mammoth 第 4 次、baryonyx 第 4 次、plesiosaurus 与 megalodon 首次复用（时代错配进家长面）。
+
 ## 13. dev server 基线问题（本机实测，2026-11-27）
 
 `npm run dev` 在 vite 8 下开箱即挂（与新增动物无关）的根因与修法，所有要起 dev server / 截图的 agent 先读本节：
