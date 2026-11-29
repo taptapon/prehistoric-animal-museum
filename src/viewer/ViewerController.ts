@@ -698,8 +698,8 @@ export function viewerZoomProfileForPointer(
   coarsePointer: boolean,
 ): ViewerZoomProfile {
   return coarsePointer
-    ? { minDistanceFactor: 0.2, zoomSpeed: 1.2 }
-    : { minDistanceFactor: 0.2, zoomSpeed: 1 }
+    ? { minDistanceFactor: 0.35, zoomSpeed: 1.2 }
+    : { minDistanceFactor: 0.35, zoomSpeed: 1 }
 }
 
 /**
