@@ -445,7 +445,7 @@ const CAMERA_KEY_INTENSITY = 2.15
 const CAMERA_FILL_INTENSITY = 0.72
 const MODEL_TRANSITION_CAMERA_SWITCH = 0.42
 const INITIAL_STILL_CROSSFADE_MS = 420
-const SCALE_ENCOUNTER_OVERVIEW_ZOOM_MINIMUM = 0.58
+const SCALE_ENCOUNTER_OVERVIEW_ZOOM_MINIMUM = 0.33
 const SCALE_ENCOUNTER_OVERVIEW_SAFE_FIT_ZOOM = 0.82
 const SCALE_ENCOUNTER_OVERVIEW_DEFAULT_ZOOM = 0.82
 const SCALE_ENCOUNTER_OVERVIEW_ZOOM_MAXIMUM = 1.18
@@ -526,9 +526,8 @@ function defaultScaleEncounterPerspective(): ScaleEncounterPerspective {
 function minimumScaleEncounterOverviewZoom(
   animalId: ScaleEncounterDefinition['id'],
 ): number {
-  return SCALE_ENCOUNTER_DEFINITIONS[animalId].environmentTheme === 'glacier'
-    ? 0.58
-    : 0.74
+  void animalId
+  return SCALE_ENCOUNTER_OVERVIEW_ZOOM_MINIMUM
 }
 
 function shortestScaleEncounterOrbitAngle(angleRadians: number): number {
@@ -699,8 +698,8 @@ export function viewerZoomProfileForPointer(
   coarsePointer: boolean,
 ): ViewerZoomProfile {
   return coarsePointer
-    ? { minDistanceFactor: 0.6, zoomSpeed: 1.2 }
-    : { minDistanceFactor: 0.68, zoomSpeed: 1 }
+    ? { minDistanceFactor: 0.2, zoomSpeed: 1.2 }
+    : { minDistanceFactor: 0.2, zoomSpeed: 1 }
 }
 
 /**
