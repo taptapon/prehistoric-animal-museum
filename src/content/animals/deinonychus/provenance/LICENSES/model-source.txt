@@ -1,0 +1,38 @@
+Model source record
+===================
+
+Title: Deinonychus Antirrhopus
+Author: nobilishornet (Sketchfab user nobilishornet)
+Page: https://sketchfab.com/3d-models/deinonychus-antirrhopus-4b67ff756db84eb3bf063b66d0adaf90
+Accessed: 2026-11-29
+Download variant: Sketchfab "Autoconverted format" GLB
+Original file: assets/candidates/deinonychus-recon/sources/source.glb (candidate workspace)
+Bytes: 5746128
+SHA-256: c6cd417ee58caf350ed64c76eb77065fd69e204469672a5430d7e25e8500be50
+
+Pre-normalization processing (destructive, recorded): the Sketchfab
+autoconverted GLB carries one armature with one source animation (Take 001).
+Under the museum's replace-with-project-morph strategy (tiger precedent) the
+imported bind pose — the reviewed running pose — is frozen as the exhibit
+pose, and the armature and source animation are discarded destructively,
+replaced by the project morph Idle. The Sketchfab lambert1 material shipped
+no explicit metallicFactor (glTF default 1.0), which rendered as a black
+silhouette under scene reflections; after normalization the GLB JSON chunk
+was patched to metallicFactor 0 while keeping the authored roughness 0.755
+(hippopotamus-case recipe; patcher v2, see working/fix-metallic-v2.mjs).
+
+Use: Early Cretaceous feathered theropod (Deinonychus antirrhopus) exhibit.
+The feathered reconstruction follows the feather evidence from
+dromaeosaurid relatives; colours are artistic, recorded in the parent-facing
+notes.
+
+Intake screening (Sketchfab query groups: deinonychus, velociraptor
+comparison; 24 results per query, downloadable only, sorted by likes) is
+recorded with the full candidate table, licence filtering and rejection
+reasons in assets/candidates/deinonychus-recon/INTAKE-EVIDENCE.md, following
+the realistic-style and prehistoric-first intake standard (AGENTS.md
+§11.0). Jurassic World "Blue"-style IP derivatives, Jurassic: The Hunted
+game assets and licence-laundered re-uploads were rejected; this scientific
+feathered reconstruction was selected.
+
+Intake and rejection evidence: assets/candidates/deinonychus-recon/INTAKE-EVIDENCE.md.

@@ -3,6 +3,10 @@ import type { AnimalCollection } from '../types'
 export const mainCollection = {
   id: 'main',
   animalIds: [
+    'woolly-rhinoceros',
+    'deinonychus',
+    'archelon',
+    'dunkleosteus',
     'boa-constrictor',
     'tiger',
     'rabbit',

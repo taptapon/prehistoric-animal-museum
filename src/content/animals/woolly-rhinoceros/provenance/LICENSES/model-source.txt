@@ -1,0 +1,32 @@
+Model source record
+===================
+
+Title: Woolly rhinoceros (Шерстистый носорог)
+Author: anton890304 (Sketchfab user anton890304)
+Page: https://sketchfab.com/3d-models/woolly-rhinoceros-cf443511035a47efbdad0ce0d1aac6d8
+Accessed: 2026-11-29
+Download variant: Sketchfab "Autoconverted format" GLB
+Original file: assets/candidates/woolly-rhinoceros-recon/sources/source.glb (candidate workspace)
+Bytes: 1880540
+SHA-256: 5f7c6674c09e8d5dc0e4230b3f66effc36f5bc0997e5332289d2ba5c05df5404
+
+Pre-normalization processing: the source is a static mesh with no rig
+and no actions (verified by GLB JSON inspection), so no rig strip was
+needed; the reviewed head-down grazing pose is baked directly and animation
+is replaced by the project morph Idle. Materials shipped explicit
+metallicFactor 0 (verified), so no metallic patch was needed.
+
+Use: Pleistocene woolly rhinoceros (Coelodonta antiquitatis) exhibit,
+presented in its natural grazing pose over the mammoth ice-plain scene it
+shared in life.
+
+Intake screening (Sketchfab query groups: woolly rhinoceros, coelodonta; 24
+results per query, downloadable only, sorted by likes) is recorded with the
+full candidate table, licence filtering and rejection reasons in
+assets/candidates/woolly-rhinoceros-recon/INTAKE-EVIDENCE.md, following the
+realistic-style and prehistoric-first intake standard (AGENTS.md §11.0).
+Fossil and bone scans, NonCommercial and NC-SA museum models, stylised
+low-poly alternatives and a museum-mount scan of uncertain finish were
+rejected in favour of this realistic fur-textured reconstruction.
+
+Intake and rejection evidence: assets/candidates/woolly-rhinoceros-recon/INTAKE-EVIDENCE.md.

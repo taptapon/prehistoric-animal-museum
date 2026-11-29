@@ -1,0 +1,23 @@
+Background generation record
+============================
+
+No new background art was generated for this exhibit.
+Following the project owner's standing decision (first recorded 2026-11-22
+for the dire wolf), the exhibit reuses the already-reviewed,
+project-authored mammoth ice-plain backgrounds instead of generating new
+images. This is the fourth use of the mammoth scene (after the mammoth, the
+dire wolf and the smilodon); the reuse lineage is registered in
+src/content/provenance-helpers.ts (reviewedBackgroundSources.mammoth). The
+woolly rhinoceros shared the Pleistocene mammoth steppe with the mammoth,
+so the pairing is habitat-faithful.
+
+Source compositions: the mammoth exhibit landscape and portrait
+backgrounds, whose original image-generation record is retained in
+src/content/animals/mammoth/provenance/LICENSES/background-generation.txt.
+
+Reused runtime files, copied without modification:
+- landscape: bytes 420388, SHA-256 2b23ceaf9e6b7f6d270dcb327254f5be27fb764fc2a845c627fa928aa3c01eb4
+- portrait:  bytes 268126, SHA-256 3b5e795c4abe470c1ca0cfba9d7834397080b76cb261e2ea1d3f1757f0482335
+
+Both images exclude animals, people, text, interface elements, logos and
+watermarks, and keep the central placement area quiet for the museum model.

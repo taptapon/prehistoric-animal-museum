@@ -127,5 +127,7 @@ describe('localized museum prerender document', () => {
     } finally {
       await rm(outputDirectory, { recursive: true })
     }
-  }, 15_000)
+    // Full-collection SSR scales linearly with the animal count (110 detail
+    // pages at 55 animals); keep the budget proportional, assertions unchanged.
+  }, 60_000)
 })

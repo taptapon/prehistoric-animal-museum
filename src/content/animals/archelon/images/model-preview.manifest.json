@@ -1,0 +1,55 @@
+{
+  "animalId": "archelon",
+  "contractVersion": 3,
+  "generatedAt": "2026-11-29T07:45:50.916Z",
+  "presentationSignature": "{\"contractVersion\":3,\"renderer\":{\"cameraFieldOfViewDegrees\":34,\"maxPixelRatio\":2},\"layout\":{\"coordinateSystem\":\"fixed-fullscreen-canvas+composition-frame-v1\",\"phonePortraitModelScale\":1.15,\"previewObjectFit\":\"contain\",\"referenceViewports\":[{\"key\":\"landscapeCompact\",\"width\":844,\"height\":390},{\"key\":\"desktopWide\",\"width\":1280,\"height\":720},{\"key\":\"phonePortraitCompact\",\"width\":360,\"height\":640},{\"key\":\"phonePortraitTall\",\"width\":390,\"height\":844},{\"key\":\"tabletPortrait\",\"width\":768,\"height\":1024},{\"key\":\"desktopStandard\",\"width\":1440,\"height\":900}]},\"animation\":{\"clip\":\"Idle\",\"loop\":\"repeat\",\"speed\":1},\"presentation\":{\"cameraLightScale\":1,\"horizontalOffset\":{\"landscape\":0,\"portrait\":0},\"initialYawDegrees\":-35,\"preciseBounds\":false,\"safeAreaPadding\":{\"landscape\":0.12,\"portrait\":0.14},\"shadow\":{\"depthOffset\":0,\"depthScale\":1,\"horizontalOffset\":0,\"opacity\":0,\"scale\":0.62,\"yOffset\":0},\"toneMappingExposure\":1,\"verticalOffset\":{\"landscape\":0,\"portrait\":0}}}",
+  "profiles": {
+    "landscapeCompact": {
+      "bytes": 62004,
+      "fileName": "preview-landscape-compact.webp",
+      "height": 650,
+      "sha256": "44fb9eb00ff6833fa6f3283dcc6aa746d72a4b6541d248566116bc9c46b2c676",
+      "width": 1250
+    },
+    "desktopWide": {
+      "bytes": 72168,
+      "fileName": "preview-desktop-wide.webp",
+      "height": 800,
+      "sha256": "82312a4243c93cdd22efcbfa2b06cb6eebaa46b1068dc22ea083558c88ed1e69",
+      "width": 1200
+    },
+    "phonePortraitCompact": {
+      "bytes": 49234,
+      "fileName": "preview-phone-compact.webp",
+      "height": 1000,
+      "sha256": "00f846802c61c93c2f88bc331f7c1911105bd12abc411b443866a5c0855c0eed",
+      "width": 875
+    },
+    "phonePortraitTall": {
+      "bytes": 36228,
+      "fileName": "preview-phone-tall.webp",
+      "height": 1000,
+      "sha256": "0036d358977bfc6d07ac25ca9facbb4646123be23693e300cf5618aff7c28b4c",
+      "width": 640
+    },
+    "tabletPortrait": {
+      "bytes": 47984,
+      "fileName": "preview-tablet-portrait.webp",
+      "height": 960,
+      "sha256": "548b9bea92deafe7a4f2d70cf11495bf58e6811b53c86414eacb32383b046ece",
+      "width": 900
+    },
+    "desktopStandard": {
+      "bytes": 76398,
+      "fileName": "preview-desktop-standard.webp",
+      "height": 960,
+      "sha256": "c41aaaacd102a0328c24cdf340d000a3491c315254b79c99637384af26f1391d",
+      "width": 1200
+    }
+  },
+  "sourceModel": {
+    "bytes": 2297468,
+    "sha256": "8a6d0a5d0af6d9741778ff8aabd7f621f8d2f63d14bb831dfc6870f965e116dc"
+  },
+  "target": "production"
+}

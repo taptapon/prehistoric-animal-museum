@@ -1,0 +1,33 @@
+Model source record
+===================
+
+Title: Dinoraul's Archelon
+Author: SammyTheCitipati (Dinoraul, Sketchfab)
+Page: https://sketchfab.com/3d-models/dinorauls-archelon-9d395126f1f94855bb811394f090e964
+Accessed: 2026-11-29
+Download variant: Sketchfab "Autoconverted format" GLB
+Original file: assets/candidates/archelon-recon/sources/source.glb (candidate workspace)
+Bytes: 2027576
+SHA-256: 02c92cd2bc85c0815a7faade99a0ebb66c747a835853850bab87315110bedd73
+
+Pre-normalization processing (destructive, recorded): the Sketchfab
+autoconverted GLB carries an unused armature and no source actions. Under
+the museum's replace-with-project-morph strategy the imported gliding bind
+pose is frozen as the exhibit pose and the armature is discarded
+destructively, replaced by the project-authored flipper-swim Idle.
+Materials shipped explicit metallicFactor 0 (verified by GLB JSON
+inspection before normalization), so no metallic patch was needed.
+
+Use: Late Cretaceous giant sea turtle (Archelon ischyros) exhibit, presented
+at the largest recorded size of about 4.6 m head-to-tail.
+
+Intake screening (Sketchfab query group: archelon; 24 results, downloadable
+only, sorted by likes) is recorded with the full candidate table, licence
+filtering and rejection reasons in
+assets/candidates/archelon-recon/INTAKE-EVIDENCE.md, following the
+realistic-style and prehistoric-first intake standard (AGENTS.md §11.0).
+Fantasy oversized sculpts, NonCommercial museum specimens, skull scans and
+Jurassic World Evolution 2 game derivatives were rejected in favour of this
+realistic palaeoartist model.
+
+Intake and rejection evidence: assets/candidates/archelon-recon/INTAKE-EVIDENCE.md.

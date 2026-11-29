@@ -1,0 +1,33 @@
+Model source record
+===================
+
+Title: Dinoraul's Dunkleosteus 1
+Author: SammyTheCitipati (Dinoraul, Sketchfab)
+Page: https://sketchfab.com/3d-models/dinorauls-dunkleosteus-1-739986a8369a49a0a789a6f95a459562
+Accessed: 2026-11-29
+Download variant: Sketchfab "Autoconverted format" GLB
+Original file: assets/candidates/dunkleosteus-recon/sources/source.glb (candidate workspace)
+Bytes: 4167868
+SHA-256: f2fed903852c8e2f3b6372a4c7e93a18d319803539b760efaa372709ebb303b1
+
+Pre-normalization processing (destructive, recorded): the Sketchfab
+autoconverted GLB carries an unused armature and no source actions. Under
+the museum's replace-with-project-morph strategy the imported gliding bind
+pose is frozen as the exhibit pose and the armature is discarded
+destructively, replaced by the project-authored flipper-swim Idle.
+Materials shipped explicit metallicFactor 0 (verified by GLB JSON
+inspection before normalization), so no metallic patch was needed.
+
+Use: Late Devonian armoured fish (Dunkleosteus, presented after the largest
+species D. terrelli) exhibit, at a conservative mid-range length of about
+5 m recorded in the parent-facing notes.
+
+Intake screening (Sketchfab query group: dunkleosteus; 24 results,
+downloadable only, sorted by likes) is recorded with the full candidate
+table, licence filtering and rejection reasons in
+assets/candidates/dunkleosteus-recon/INTAKE-EVIDENCE.md, following the
+realistic-style and prehistoric-first intake standard (AGENTS.md §11.0).
+Oversized sculpts over the absolute budget, NonCommercial and NC-SA models
+were rejected in favour of this realistic palaeoartist model.
+
+Intake and rejection evidence: assets/candidates/dunkleosteus-recon/INTAKE-EVIDENCE.md.

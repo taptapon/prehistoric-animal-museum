@@ -1,0 +1,43 @@
+Narration rights and listening record
+=====================================
+
+Engine: Qwen3-TTS CustomVoice 0.6B, local offline generation
+Model: Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
+Revision: 85e237c12c027371202489a0ec509ded67b5e4b5
+Speaker: Serena (built-in CustomVoice speaker)
+Generated on: 2026-11-29
+
+zh-CN
+language: Chinese
+script: 这是恐爪龙，它披着羽毛，跑起来又快又轻，尾巴直直地伸在后面。
+        它每只脚上都有一把弯弯的大爪子，走路时会把爪子翘起来。
+runtime: audio/narration.zh-CN.mp3
+bytes: 123164
+sha256: 821e9b599470484c9bf187af02943af5810c5193bb15e65c72383137ae8c2ad5
+duration: 12.24 s, 48 kHz mono MP3, integrated loudness -18.52 LUFS
+
+en
+language: English
+script: This is Deinonychus, a quick hunter covered in feathers, with a long stiff tail for balance.
+        Each foot has one big curved claw that lifts up high to stay sharp while walking.
+runtime: audio/narration.en.mp3
+bytes: 124124
+sha256: 6b7484616ad5a6144bc4195328f78cc2ad90fd96f0988d673f69bcdbd7695aa9
+duration: 12.35 s, 48 kHz mono MP3, integrated loudness -18.52 LUFS
+(both complete candidates passed every automatic check on the first round:
+duration, loudness, true peak, silence framing, codec, bit rate, decode;
+zh durations 12.24 s / en 12.35 s, inside the 8-18 s band)
+
+Human listening review: approved (owner delegation, 2026-11-29)
+Per the tiger/boa precedent (2026-11-27), the project owner was asked
+through the structured question how to handle listening review for this
+four-animal batch and answered "委托你确认（先例做法）" (delegate the
+confirmation to you, following the precedent). The delegation is quoted
+here rather than a claim that the owner played the audio personally.
+Delegated verification performed before approval: script-fidelity
+comparison of every generated narration text against the reviewed content
+sentences (8/8 exact match), proper-name and multi-pronunciation checklist
+(恐爪龙 zhǎo, 鳍肢 qí zhī, Deinonychus /daɪˈnɒn.ɪ.kəs/, Archelon
+/ˈɑː.kɪ.lɒn/, Dunkleosteus), and the full automatic acceptance report for
+both complete candidates. The scripts are human-reviewed; the audio is
+synthesized offline with AI.

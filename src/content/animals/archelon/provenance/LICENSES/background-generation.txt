@@ -1,0 +1,23 @@
+Background generation record
+============================
+
+No new background art was generated for this exhibit.
+Following the project owner's standing decision (first recorded 2026-11-22
+for the dire wolf), the exhibit reuses the already-reviewed,
+project-authored plesiosaurus Jurassic shallow-sea backgrounds instead of
+generating new images. This is the first reuse of the plesiosaurus scene;
+the reuse lineage is registered in src/content/provenance-helpers.ts
+(reviewedBackgroundSources.plesiosaurus). The parent-facing notes record
+that Archelon is Late Cretaceous while the scene was originally painted for
+a Jurassic plesiosaur — an artistic setting.
+
+Source compositions: the plesiosaurus exhibit landscape and portrait
+backgrounds, whose original image-generation record is retained in
+src/content/animals/plesiosaurus/provenance/LICENSES/background-generation.txt.
+
+Reused runtime files, copied without modification:
+- landscape: bytes 42220, SHA-256 36cc7edcf6f34366420c7fe98ed064656cd265377fb18829e385124d53c3db9f
+- portrait:  bytes 62060, SHA-256 a36bdf51a3f4ccb72f6c9f97bf13fef2de1c62af6ebd531b0567667fc001986e
+
+Both images exclude animals, people, text, interface elements, logos and
+watermarks, and keep the central placement area quiet for the museum model.

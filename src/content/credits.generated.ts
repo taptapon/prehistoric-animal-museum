@@ -849,6 +849,128 @@ export const credits = [
     ]
   },
   {
+    "id": "archelon:audio/narration.en.mp3",
+    "animalId": "archelon",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Archelon English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned Qwen3-TTS output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated English narration produced locally with Qwen3-TTS 0.6B CustomVoice (Serena).",
+    "modifications": [
+      "Generated offline from the exact reviewed English two-sentence script with the Serena voice.",
+      "Normalized to a reviewed 48 kHz mono MP3 without runtime synthesis."
+    ]
+  },
+  {
+    "id": "archelon:audio/narration.zh-CN.mp3",
+    "animalId": "archelon",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "古海龟 Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned Qwen3-TTS output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated Mandarin narration produced locally with Qwen3-TTS 0.6B CustomVoice (Serena).",
+    "modifications": [
+      "Generated offline from the exact reviewed two-sentence script.",
+      "Normalized to a reviewed 48 kHz mono MP3 without runtime synthesis."
+    ]
+  },
+  {
+    "id": "archelon:backgrounds/landscape.webp",
+    "animalId": "archelon",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Plesiosaur Jurassic shallow sea — landscape",
+    "author": "OpenAI built-in image_gen",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned ImageGen output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated 古海龟 landscape created with OpenAI ImageGen.",
+    "modifications": [
+      "Reused the already-reviewed project-authored plesiosaurus Jurassic shallow-sea background without modification; its clear blue-green water matches Archelon's open inland-sea habitat, and the parent-facing note records the era as an artistic setting (Archelon is Late Cretaceous, the scene originally Jurassic)."
+    ]
+  },
+  {
+    "id": "archelon:backgrounds/portrait.webp",
+    "animalId": "archelon",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Plesiosaur Jurassic shallow sea — portrait",
+    "author": "OpenAI built-in image_gen",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned ImageGen output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated 古海龟 portrait created with OpenAI ImageGen.",
+    "modifications": [
+      "Reused the already-reviewed project-authored plesiosaurus portrait background without modification."
+    ]
+  },
+  {
+    "id": "archelon:images/poster-portrait.webp",
+    "animalId": "archelon",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "古海龟 transparent portrait model still",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Dinoraul's Archelon” by SammyTheCitipati (Dinoraul, Sketchfab), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Removed the habitat composite and all interface chrome; kept only the model and contact shadow on a transparent background.",
+      "Encoded as exact lossless WebP without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "archelon:images/poster.webp",
+    "animalId": "archelon",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "古海龟 transparent model still",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Dinoraul's Archelon” by SammyTheCitipati (Dinoraul, Sketchfab), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Removed the habitat composite and all interface chrome; kept only the model and contact shadow on a transparent background.",
+      "Encoded as lossless WebP without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "archelon:images/thumbnail.webp",
+    "animalId": "archelon",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "古海龟 collection thumbnail",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Dinoraul's Archelon” by SammyTheCitipati (Dinoraul, Sketchfab), CC BY 4.0; modified for the Prehistoric Animal Museum. Scene art generated for this project.",
+    "modifications": [
+      "Resized and centred the complete silhouette with animal-specific safe margins.",
+      "Encoded as 320 × 320 lossy WebP at quality 88 without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "archelon:model/model.glb",
+    "animalId": "archelon",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Dinoraul's Archelon",
+    "author": "SammyTheCitipati (Dinoraul, Sketchfab)",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://sketchfab.com/3d-models/dinorauls-archelon-9d395126f1f94855bb811394f090e964",
+    "attribution": "“Dinoraul's Archelon” by SammyTheCitipati (Dinoraul, Sketchfab), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Used the CC BY 4.0 source directly; the licence permits modification and redistribution with attribution recorded here and in the public credits.",
+      "The autoconverted GLB shipped an unused armature and no source actions; the armature was discarded destructively under the project replace-with-project-morph strategy, freezing the reviewed gliding bind pose as the exhibit pose.",
+      "Materials shipped explicit metallicFactor 0, so no metallic patch was needed (verified by GLB JSON inspection before normalization).",
+      "Reoriented the source body length axis (Blender Y) into the canonical X body axis and rescaled so the head-to-tail body length is 4.6 m; water habitat floats without grounding.",
+      "The project flipper-swim Idle adds the only motion (recorded as a project-authored replacement)."
+    ]
+  },
+  {
     "id": "baryonyx:audio/narration.en.mp3",
     "animalId": "baryonyx",
     "assetPath": "audio/narration.en.mp3",
@@ -1440,6 +1562,128 @@ export const credits = [
     ]
   },
   {
+    "id": "deinonychus:audio/narration.en.mp3",
+    "animalId": "deinonychus",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Deinonychus English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned Qwen3-TTS output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated English narration produced locally with Qwen3-TTS 0.6B CustomVoice (Serena).",
+    "modifications": [
+      "Generated offline from the exact reviewed English two-sentence script with the Serena voice.",
+      "Normalized to a reviewed 48 kHz mono MP3 without runtime synthesis."
+    ]
+  },
+  {
+    "id": "deinonychus:audio/narration.zh-CN.mp3",
+    "animalId": "deinonychus",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "恐爪龙 Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned Qwen3-TTS output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated Mandarin narration produced locally with Qwen3-TTS 0.6B CustomVoice (Serena).",
+    "modifications": [
+      "Generated offline from the exact reviewed two-sentence script.",
+      "Normalized to a reviewed 48 kHz mono MP3 without runtime synthesis."
+    ]
+  },
+  {
+    "id": "deinonychus:backgrounds/landscape.webp",
+    "animalId": "deinonychus",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Baryonyx Wealden wet-woodland habitat — landscape",
+    "author": "OpenAI built-in image_gen",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned ImageGen output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated 恐爪龙 landscape created with OpenAI ImageGen.",
+    "modifications": [
+      "Reused the already-reviewed project-authored baryonyx riverside wet-woodland background without modification; its river mud, ferns and water pools match the feathered hunter's woodland habitat, and the parent-facing note records the scene as an artistic setting."
+    ]
+  },
+  {
+    "id": "deinonychus:backgrounds/portrait.webp",
+    "animalId": "deinonychus",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Baryonyx Wealden wet-woodland habitat — portrait",
+    "author": "OpenAI built-in image_gen",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned ImageGen output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated 恐爪龙 portrait created with OpenAI ImageGen.",
+    "modifications": [
+      "Reused the already-reviewed project-authored baryonyx portrait background without modification."
+    ]
+  },
+  {
+    "id": "deinonychus:images/poster-portrait.webp",
+    "animalId": "deinonychus",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "恐爪龙 transparent portrait model still",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Deinonychus Antirrhopus” by nobilishornet (Sketchfab user), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Removed the habitat composite and all interface chrome; kept only the model and contact shadow on a transparent background.",
+      "Encoded as exact lossless WebP without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "deinonychus:images/poster.webp",
+    "animalId": "deinonychus",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "恐爪龙 transparent model still",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Deinonychus Antirrhopus” by nobilishornet (Sketchfab user), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Removed the habitat composite and all interface chrome; kept only the model and contact shadow on a transparent background.",
+      "Encoded as lossless WebP without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "deinonychus:images/thumbnail.webp",
+    "animalId": "deinonychus",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "恐爪龙 collection thumbnail",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Deinonychus Antirrhopus” by nobilishornet (Sketchfab user), CC BY 4.0; modified for the Prehistoric Animal Museum. Scene art generated for this project.",
+    "modifications": [
+      "Resized and centred the complete silhouette with animal-specific safe margins.",
+      "Encoded as 320 × 320 lossy WebP at quality 88 without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "deinonychus:model/model.glb",
+    "animalId": "deinonychus",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Deinonychus Antirrhopus",
+    "author": "nobilishornet (Sketchfab user)",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://sketchfab.com/3d-models/deinonychus-antirrhopus-4b67ff756db84eb3bf063b66d0adaf90",
+    "attribution": "“Deinonychus Antirrhopus” by nobilishornet (Sketchfab user), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Used the CC BY 4.0 source directly; the licence permits modification and redistribution with attribution recorded here and in the public credits.",
+      "The autoconverted GLB shipped one armature and one source animation (Take 001); both were discarded destructively under the project replace-with-project-morph strategy, freezing the reviewed running bind pose as the exhibit pose (recorded per the tiger precedent).",
+      "The Sketchfab lambert1 material shipped no explicit metallicFactor (glTF default 1.0), which rendered as a black silhouette under scene reflections; the GLB JSON chunk was patched post-normalization to metallicFactor 0 while keeping the authored roughness 0.755 (hippopotamus-case recipe).",
+      "Reoriented the source body length axis (Blender Y) into the canonical X body axis and rescaled it to the museum target length of 3.2 m, grounded for a land exhibit.",
+      "The feathered reconstruction follows the feather evidence from dromaeosaurid relatives; colours are artistic, recorded in the parent-facing notes."
+    ]
+  },
+  {
     "id": "dilophosaurus:audio/narration.en.mp3",
     "animalId": "dilophosaurus",
     "assetPath": "audio/narration.en.mp3",
@@ -1806,6 +2050,128 @@ export const credits = [
       "Authored a deterministic project Idle (land-breathe-tail morph): eight-second closed loop with gentle breathing and tail sway, no root translation, no walking.",
       "Exported one self-contained GLB with one mesh, one material, one embedded base-colour texture and one Idle clip, validated against the model budget.",
       "The exhibit is an artistic reconstruction on a close relative gray-wolf build; the parent-facing note records that the real dire wolf was more robust with a broader skull."
+    ]
+  },
+  {
+    "id": "dunkleosteus:audio/narration.en.mp3",
+    "animalId": "dunkleosteus",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Dunkleosteus English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned Qwen3-TTS output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated English narration produced locally with Qwen3-TTS 0.6B CustomVoice (Serena).",
+    "modifications": [
+      "Generated offline from the exact reviewed English two-sentence script with the Serena voice.",
+      "Normalized to a reviewed 48 kHz mono MP3 without runtime synthesis."
+    ]
+  },
+  {
+    "id": "dunkleosteus:audio/narration.zh-CN.mp3",
+    "animalId": "dunkleosteus",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "邓氏鱼 Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned Qwen3-TTS output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated Mandarin narration produced locally with Qwen3-TTS 0.6B CustomVoice (Serena).",
+    "modifications": [
+      "Generated offline from the exact reviewed two-sentence script.",
+      "Normalized to a reviewed 48 kHz mono MP3 without runtime synthesis."
+    ]
+  },
+  {
+    "id": "dunkleosteus:backgrounds/landscape.webp",
+    "animalId": "dunkleosteus",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Megalodon Neogene continental shelf — landscape",
+    "author": "OpenAI built-in image_gen",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned ImageGen output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated 邓氏鱼 landscape created with OpenAI ImageGen.",
+    "modifications": [
+      "Reused the already-reviewed project-authored megalodon open continental-shelf background without modification; its broad open blue water matches Dunkleosteus's pelagic Devonian habitat, and the parent-facing note records the era as an artistic setting (Dunkleosteus is Devonian, the scene originally Neogene)."
+    ]
+  },
+  {
+    "id": "dunkleosteus:backgrounds/portrait.webp",
+    "animalId": "dunkleosteus",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Megalodon Neogene continental shelf — portrait",
+    "author": "OpenAI built-in image_gen",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned ImageGen output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated 邓氏鱼 portrait created with OpenAI ImageGen.",
+    "modifications": [
+      "Reused the already-reviewed project-authored megalodon portrait background without modification."
+    ]
+  },
+  {
+    "id": "dunkleosteus:images/poster-portrait.webp",
+    "animalId": "dunkleosteus",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "邓氏鱼 transparent portrait model still",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Dinoraul's Dunkleosteus 1” by SammyTheCitipati (Dinoraul, Sketchfab), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Removed the habitat composite and all interface chrome; kept only the model and contact shadow on a transparent background.",
+      "Encoded as exact lossless WebP without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "dunkleosteus:images/poster.webp",
+    "animalId": "dunkleosteus",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "邓氏鱼 transparent model still",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Dinoraul's Dunkleosteus 1” by SammyTheCitipati (Dinoraul, Sketchfab), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Removed the habitat composite and all interface chrome; kept only the model and contact shadow on a transparent background.",
+      "Encoded as lossless WebP without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "dunkleosteus:images/thumbnail.webp",
+    "animalId": "dunkleosteus",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "邓氏鱼 collection thumbnail",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Dinoraul's Dunkleosteus 1” by SammyTheCitipati (Dinoraul, Sketchfab), CC BY 4.0; modified for the Prehistoric Animal Museum. Scene art generated for this project.",
+    "modifications": [
+      "Resized and centred the complete silhouette with animal-specific safe margins.",
+      "Encoded as 320 × 320 lossy WebP at quality 88 without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "dunkleosteus:model/model.glb",
+    "animalId": "dunkleosteus",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Dinoraul's Dunkleosteus 1",
+    "author": "SammyTheCitipati (Dinoraul, Sketchfab)",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://sketchfab.com/3d-models/dinorauls-dunkleosteus-1-739986a8369a49a0a789a6f95a459562",
+    "attribution": "“Dinoraul's Dunkleosteus 1” by SammyTheCitipati (Dinoraul, Sketchfab), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Used the CC BY 4.0 source directly; the licence permits modification and redistribution with attribution recorded here and in the public credits.",
+      "The autoconverted GLB shipped an unused armature and no source actions; the armature was discarded destructively under the project replace-with-project-morph strategy, freezing the reviewed gliding bind pose as the exhibit pose.",
+      "Materials shipped explicit metallicFactor 0, so no metallic patch was needed (verified by GLB JSON inspection before normalization).",
+      "Reoriented the source body length axis (Blender Y) into the canonical X body axis and rescaled it to a conservative mid-range museum target length of 5.0 m; water habitat floats without grounding.",
+      "The project flipper-swim Idle adds the only motion (recorded as a project-authored replacement)."
     ]
   },
   {
@@ -6084,6 +6450,127 @@ export const credits = [
       "Reweighted the integrated outer lower-jaw skin and split the shared mouth lining between head and jaw, with smooth hinge and mouth-edge transitions so the skin, lower teeth, and tongue remain together throughout both opening-and-closing pulses.",
       "Matched both 33-vertex hip seam rings to the torso spine weights, then blended each upper leg back to its stationary leg bone over 0.16 model units so the hips remain closed while both feet stay planted.",
       "Normalized the Blender export to one closed-loop Idle clip with ten rotation-only channels, then validator-checked and reviewed the derivative in the shared museum viewer."
+    ]
+  },
+  {
+    "id": "woolly-rhinoceros:audio/narration.en.mp3",
+    "animalId": "woolly-rhinoceros",
+    "assetPath": "audio/narration.en.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "Woolly rhinoceros English narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned Qwen3-TTS output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated English narration produced locally with Qwen3-TTS 0.6B CustomVoice (Serena).",
+    "modifications": [
+      "Generated offline from the exact reviewed English two-sentence script with the Serena voice.",
+      "Normalized to a reviewed 48 kHz mono MP3 without runtime synthesis."
+    ]
+  },
+  {
+    "id": "woolly-rhinoceros:audio/narration.zh-CN.mp3",
+    "animalId": "woolly-rhinoceros",
+    "assetPath": "audio/narration.zh-CN.mp3",
+    "assetKind": "narration",
+    "sourceTitle": "披毛犀 Mandarin narration",
+    "author": "Qwen3-TTS CustomVoice",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned Qwen3-TTS output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated Mandarin narration produced locally with Qwen3-TTS 0.6B CustomVoice (Serena).",
+    "modifications": [
+      "Generated offline from the exact reviewed two-sentence script.",
+      "Normalized to a reviewed 48 kHz mono MP3 without runtime synthesis."
+    ]
+  },
+  {
+    "id": "woolly-rhinoceros:backgrounds/landscape.webp",
+    "animalId": "woolly-rhinoceros",
+    "assetPath": "backgrounds/landscape.webp",
+    "assetKind": "background",
+    "sourceTitle": "Clarified woolly mammoth steppe-tundra — landscape",
+    "author": "OpenAI built-in image_gen",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned ImageGen output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated 披毛犀 landscape created with OpenAI ImageGen.",
+    "modifications": [
+      "Reused the already-reviewed project-authored mammoth ice-plain background without modification (fourth reuse); the woolly rhinoceros shared the Pleistocene mammoth steppe with the mammoth, so the pairing is habitat-faithful, recorded as an artistic setting in the parent-facing notes."
+    ]
+  },
+  {
+    "id": "woolly-rhinoceros:backgrounds/portrait.webp",
+    "animalId": "woolly-rhinoceros",
+    "assetPath": "backgrounds/portrait.webp",
+    "assetKind": "background",
+    "sourceTitle": "Clarified woolly mammoth steppe-tundra — portrait",
+    "author": "OpenAI built-in image_gen",
+    "licenseName": "CC BY-NC-SA 4.0 project-owned ImageGen output",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Project-generated 披毛犀 portrait created with OpenAI ImageGen.",
+    "modifications": [
+      "Reused the already-reviewed project-authored mammoth portrait background without modification."
+    ]
+  },
+  {
+    "id": "woolly-rhinoceros:images/poster-portrait.webp",
+    "animalId": "woolly-rhinoceros",
+    "assetPath": "images/poster-portrait.webp",
+    "assetKind": "poster",
+    "sourceTitle": "披毛犀 transparent portrait model still",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Woolly rhinoceros (Шерстистый носорог)” by anton890304 (Sketchfab user), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Removed the habitat composite and all interface chrome; kept only the model and contact shadow on a transparent background.",
+      "Encoded as exact lossless WebP without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "woolly-rhinoceros:images/poster.webp",
+    "animalId": "woolly-rhinoceros",
+    "assetPath": "images/poster.webp",
+    "assetKind": "poster",
+    "sourceTitle": "披毛犀 transparent model still",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Woolly rhinoceros (Шерстистый носорог)” by anton890304 (Sketchfab user), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Removed the habitat composite and all interface chrome; kept only the model and contact shadow on a transparent background.",
+      "Encoded as lossless WebP without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "woolly-rhinoceros:images/thumbnail.webp",
+    "animalId": "woolly-rhinoceros",
+    "assetPath": "images/thumbnail.webp",
+    "assetKind": "thumbnail",
+    "sourceTitle": "披毛犀 collection thumbnail",
+    "author": "Prehistoric Animal Museum",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "“Woolly rhinoceros (Шерстистый носорог)” by anton890304 (Sketchfab user), CC BY 4.0; modified for the Prehistoric Animal Museum. Scene art generated for this project.",
+    "modifications": [
+      "Resized and centred the complete silhouette with animal-specific safe margins.",
+      "Encoded as 320 × 320 lossy WebP at quality 88 without text, controls, labels, logos, or watermarks."
+    ]
+  },
+  {
+    "id": "woolly-rhinoceros:model/model.glb",
+    "animalId": "woolly-rhinoceros",
+    "assetPath": "model/model.glb",
+    "assetKind": "model",
+    "sourceTitle": "Woolly rhinoceros (Шерстистый носорог)",
+    "author": "anton890304 (Sketchfab user)",
+    "licenseName": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceUrl": "https://sketchfab.com/3d-models/woolly-rhinoceros-cf443511035a47efbdad0ce0d1aac6d8",
+    "attribution": "“Woolly rhinoceros (Шерстистый носорог)” by anton890304 (Sketchfab user), CC BY 4.0; modified for the Prehistoric Animal Museum.",
+    "modifications": [
+      "Used the CC BY 4.0 source directly; the licence permits modification and redistribution with attribution recorded here and in the public credits.",
+      "The source is a static mesh with no rig and no actions; the reviewed head-down grazing pose was baked directly and animation replaced by the project morph Idle (recorded as a project-authored replacement).",
+      "Materials shipped explicit metallicFactor 0, so no metallic patch was needed (verified by GLB JSON inspection before normalization).",
+      "Reoriented the source body length axis (Blender X) into the canonical X body axis and rescaled it to the museum target length of 3.4 m, grounded for a land exhibit."
     ]
   },
   {

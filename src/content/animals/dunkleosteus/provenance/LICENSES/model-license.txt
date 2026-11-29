@@ -1,0 +1,14 @@
+Model licence record
+====================
+
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+Licence URL: https://creativecommons.org/licenses/by/4.0/
+Sketchfab licence label: CC Attribution
+
+Attribution: "Dinoraul's Dunkleosteus 1" by SammyTheCitipati (Dinoraul) on Sketchfab, CC BY 4.0; reoriented, rescaled, stripped of its unused armature and given a project-authored flipper-swim Idle for the Prehistoric Animal Museum.
+
+The licence permits sharing and adaptation for any purpose, including
+commercial use, provided attribution is given, a link to the licence is
+included and changes are indicated. The runtime model records these
+modifications in provenance.ts. Public redistribution decision: approved
+(owner-directed intake, 2026-11-29).

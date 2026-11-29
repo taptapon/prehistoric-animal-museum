@@ -1,0 +1,55 @@
+{
+  "animalId": "woolly-rhinoceros",
+  "contractVersion": 3,
+  "generatedAt": "2026-11-29T07:44:34.406Z",
+  "presentationSignature": "{\"contractVersion\":3,\"renderer\":{\"cameraFieldOfViewDegrees\":34,\"maxPixelRatio\":2},\"layout\":{\"coordinateSystem\":\"fixed-fullscreen-canvas+composition-frame-v1\",\"phonePortraitModelScale\":1.15,\"previewObjectFit\":\"contain\",\"referenceViewports\":[{\"key\":\"landscapeCompact\",\"width\":844,\"height\":390},{\"key\":\"desktopWide\",\"width\":1280,\"height\":720},{\"key\":\"phonePortraitCompact\",\"width\":360,\"height\":640},{\"key\":\"phonePortraitTall\",\"width\":390,\"height\":844},{\"key\":\"tabletPortrait\",\"width\":768,\"height\":1024},{\"key\":\"desktopStandard\",\"width\":1440,\"height\":900}]},\"animation\":{\"clip\":\"Idle\",\"loop\":\"repeat\",\"speed\":1},\"presentation\":{\"cameraLightScale\":1,\"horizontalOffset\":{\"landscape\":0,\"portrait\":0},\"initialYawDegrees\":-35,\"preciseBounds\":false,\"safeAreaPadding\":{\"landscape\":0.12,\"portrait\":0.14},\"shadow\":{\"depthOffset\":0,\"depthScale\":1,\"horizontalOffset\":0,\"opacity\":0.35,\"scale\":1.3,\"yOffset\":0},\"toneMappingExposure\":1,\"verticalOffset\":{\"landscape\":0,\"portrait\":0}}}",
+  "profiles": {
+    "landscapeCompact": {
+      "bytes": 111250,
+      "fileName": "preview-landscape-compact.webp",
+      "height": 650,
+      "sha256": "9ff1d9104ae8b13d1a3da5d574705b1387e2e3bd3ea025e74462992a96eb93d2",
+      "width": 1250
+    },
+    "desktopWide": {
+      "bytes": 140796,
+      "fileName": "preview-desktop-wide.webp",
+      "height": 800,
+      "sha256": "396c4016293431f6aea756cc53cd1121be4995bfb50a8cc2f78628395ef896b9",
+      "width": 1200
+    },
+    "phonePortraitCompact": {
+      "bytes": 100368,
+      "fileName": "preview-phone-compact.webp",
+      "height": 1000,
+      "sha256": "69066f02dcd38c592fda0694c4c4b147883dfb7fa69514c04876d399cff6e2e8",
+      "width": 875
+    },
+    "phonePortraitTall": {
+      "bytes": 72702,
+      "fileName": "preview-phone-tall.webp",
+      "height": 1000,
+      "sha256": "2f9c6933c1c9d7eeb53af598a2eca5c6f9ef77d52f972922ce840842bb1eb876",
+      "width": 640
+    },
+    "tabletPortrait": {
+      "bytes": 96610,
+      "fileName": "preview-tablet-portrait.webp",
+      "height": 960,
+      "sha256": "ac37dd48a7dcb5192bf71f73e2716d6e2d09abd91c11a9acb8aadd3a23d92e8c",
+      "width": 900
+    },
+    "desktopStandard": {
+      "bytes": 149268,
+      "fileName": "preview-desktop-standard.webp",
+      "height": 960,
+      "sha256": "35034ad65aa43836648537846042bd9500433de27d3a108e332ce7997202868e",
+      "width": 1200
+    }
+  },
+  "sourceModel": {
+    "bytes": 2410324,
+    "sha256": "a146bd8751b10e5b9869b7c17c677debc9c3270163b16acc02a18c2af55a6184"
+  },
+  "target": "production"
+}

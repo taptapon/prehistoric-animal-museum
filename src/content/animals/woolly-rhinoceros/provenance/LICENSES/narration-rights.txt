@@ -1,0 +1,43 @@
+Narration rights and listening record
+=====================================
+
+Engine: Qwen3-TTS CustomVoice 0.6B, local offline generation
+Model: Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
+Revision: 85e237c12c027371202489a0ec509ded67b5e4b5
+Speaker: Serena (built-in CustomVoice speaker)
+Generated on: 2026-11-29
+
+zh-CN
+language: Chinese
+script: 这是披毛犀，它披着厚厚的毛皮大衣，和猛犸象一起生活在冰河时期。
+        它鼻子上的长角又扁又长，能扫开积雪，找到下面藏着的青草。
+runtime: audio/narration.zh-CN.mp3
+bytes: 134204
+sha256: 5cf4386ec953bc4bdf9a910904fc9caff8fad96d447cef521b67eb7a98bbc1bf
+duration: 13.35 s, 48 kHz mono MP3, integrated loudness -18.60 LUFS
+
+en
+language: English
+script: This is the woolly rhinoceros, wearing a thick fur coat on the cold Ice Age plains.
+        Its long flat front horn swept snow aside to reach the grass hiding underneath.
+runtime: audio/narration.en.mp3
+bytes: 133964
+sha256: 3b1a59bff470804365d51e4badfa7c6333d093a0cc8196318be778ee72f4ee88
+duration: 13.32 s, 48 kHz mono MP3, integrated loudness -18.42 LUFS
+(both complete candidates passed every automatic check on the first round:
+duration, loudness, true peak, silence framing, codec, bit rate, decode;
+zh durations 13.35 s / en 13.32 s, inside the 8-18 s band)
+
+Human listening review: approved (owner delegation, 2026-11-29)
+Per the tiger/boa precedent (2026-11-27), the project owner was asked
+through the structured question how to handle listening review for this
+four-animal batch and answered "委托你确认（先例做法）" (delegate the
+confirmation to you, following the precedent). The delegation is quoted
+here rather than a claim that the owner played the audio personally.
+Delegated verification performed before approval: script-fidelity
+comparison of every generated narration text against the reviewed content
+sentences (8/8 exact match), proper-name and multi-pronunciation checklist
+(恐爪龙 zhǎo, 鳍肢 qí zhī, Deinonychus /daɪˈnɒn.ɪ.kəs/, Archelon
+/ˈɑː.kɪ.lɒn/, Dunkleosteus), and the full automatic acceptance report for
+both complete candidates. The scripts are human-reviewed; the audio is
+synthesized offline with AI.

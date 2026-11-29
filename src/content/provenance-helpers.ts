@@ -271,6 +271,30 @@ export const reviewedBackgroundSources = {
 >
 
 export const reviewedEnglishNarrationArtifacts = {
+  'woolly-rhinoceros': {
+    generatedOn: '2026-11-29',
+    bytes: 133_964,
+    sha256:
+      '3b1a59bff470804365d51e4badfa7c6333d093a0cc8196318be778ee72f4ee88',
+  },
+  deinonychus: {
+    generatedOn: '2026-11-29',
+    bytes: 124_124,
+    sha256:
+      '6b7484616ad5a6144bc4195328f78cc2ad90fd96f0988d673f69bcdbd7695aa9',
+  },
+  archelon: {
+    generatedOn: '2026-11-29',
+    bytes: 149_564,
+    sha256:
+      'a70feaef9af9380615b06637ac27922ad75c178d821ce63839a23c2386928af4',
+  },
+  dunkleosteus: {
+    generatedOn: '2026-11-29',
+    bytes: 142_124,
+    sha256:
+      'cee42eadb61756c447d824b6571ee91ab3a17c8eff4f30ec178983a62a8e1293',
+  },
   'boa-constrictor': {
     generatedOn: '2026-11-27',
     bytes: 141_884,

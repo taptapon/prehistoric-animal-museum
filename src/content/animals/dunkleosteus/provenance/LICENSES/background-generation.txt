@@ -1,0 +1,23 @@
+Background generation record
+============================
+
+No new background art was generated for this exhibit.
+Following the project owner's standing decision (first recorded 2026-11-22
+for the dire wolf), the exhibit reuses the already-reviewed,
+project-authored megalodon open continental-shelf backgrounds instead of
+generating new images. This is the first reuse of the megalodon scene; the
+reuse lineage is registered in src/content/provenance-helpers.ts
+(reviewedBackgroundSources.megalodon). The parent-facing notes record that
+Dunkleosteus is Devonian while the scene was originally painted for a
+Neogene shark — an artistic setting.
+
+Source compositions: the megalodon exhibit landscape and portrait
+backgrounds, whose original image-generation record is retained in
+src/content/animals/megalodon/provenance/LICENSES/background-generation.txt.
+
+Reused runtime files, copied without modification:
+- landscape: bytes 72840, SHA-256 aa657ffb445db3e9a8994575191f4c1f1f4d0d780ee75b52d3d340c2114cfb77
+- portrait:  bytes 43944, SHA-256 55cd036d199a4acf6fdda4094da805bc948a6e0207b33a121f8434374e0169e6
+
+Both images exclude animals, people, text, interface elements, logos and
+watermarks, and keep the central placement area quiet for the museum model.

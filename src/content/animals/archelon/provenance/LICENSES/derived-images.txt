@@ -1,0 +1,25 @@
+Derived image record
+====================
+
+Posters and thumbnail were captured on 2026-11-29 from the local dev build
+of the accepted runtime presentation (Vite dev server, headless Chrome with
+software WebGL at 1440x900 desktop and 390x844@2x phone), with the accepted
+model and its project Idle over the reused plesiosaurus backgrounds.
+Interface chrome (story panel, animal rail, header, gesture hint) was
+hidden before capture; no animal, text or logo was added.
+
+Derivations:
+- images/poster.webp: centre-cropped 16:9 from the desktop capture (1440x810
+  crop, y offset 45), Lanczos scaled to the museum-standard 1200x675, WebP
+  quality 80 effort 6. Bytes 22244, SHA-256
+  1e916af7dff28c8a6c28a98743cc813a61aff4f1c33edf4883017b2c1d26e7f1
+- images/poster-portrait.webp: the full 390:844 phone capture, Lanczos
+  scaled to the museum-standard 390x844, WebP quality 80 effort 6. Bytes
+  16798, SHA-256
+  84e3f18a9b87fc36547986182d848fb7cac6658bfe6432f01beef94847a5e1d7
+- images/thumbnail.webp: square centre crop (900x900) around the animal from
+  the desktop capture, Lanczos scaled to 640x640, WebP quality 80 effort 6.
+  Bytes 14004, SHA-256
+  154d5c513d9a883ff920211bc51278b78a69aae6a2b655a1d1a466eaa88f8c5f
+
+The same model, pose direction and scene are shown in all three derivatives.

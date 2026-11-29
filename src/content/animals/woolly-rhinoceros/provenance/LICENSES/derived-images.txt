@@ -1,0 +1,25 @@
+Derived image record
+====================
+
+Posters and thumbnail were captured on 2026-11-29 from the local dev build
+of the accepted runtime presentation (Vite dev server, headless Chrome with
+software WebGL at 1440x900 desktop and 390x844@2x phone), with the accepted
+model and its project Idle over the reused mammoth backgrounds.
+Interface chrome (story panel, animal rail, header, gesture hint) was
+hidden before capture; no animal, text or logo was added.
+
+Derivations:
+- images/poster.webp: centre-cropped 16:9 from the desktop capture (1440x810
+  crop, y offset 45), Lanczos scaled to the museum-standard 1200x675, WebP
+  quality 80 effort 6. Bytes 125826, SHA-256
+  95249fe90f3abc1f009b6d12a8139f678645dbbfa18051cf03aef014d1afc9c4
+- images/poster-portrait.webp: the full 390:844 phone capture, Lanczos
+  scaled to the museum-standard 390x844, WebP quality 80 effort 6. Bytes
+  56948, SHA-256
+  937e62634b1d63a8263ae6648af6d759f031ed1e078d32bc5f24933482428a03
+- images/thumbnail.webp: square centre crop (900x900) around the animal from
+  the desktop capture, Lanczos scaled to 640x640, WebP quality 80 effort 6.
+  Bytes 50418, SHA-256
+  c7a24e3d6b67c2de318572520cb222da6168ecca24a965d92d7757bb4a1e07b6
+
+The same model, pose direction and scene are shown in all three derivatives.
