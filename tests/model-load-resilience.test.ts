@@ -5,6 +5,7 @@ import {
   MODEL_FETCH_TIMEOUT_MS,
   MODEL_LOAD_RETRY_DELAYS_MS,
   ModelLoadTransientError,
+  ModelResponseTruncatedError,
   fetchWithConnectTimeout,
   isRetryableModelLoadError,
   withModelLoadResilience,
@@ -41,6 +42,39 @@ describe('isRetryableModelLoadError', () => {
   it('does not retry unknown errors', () => {
     expect(isRetryableModelLoadError(new Error('parse failure'))).toBe(false)
     expect(isRetryableModelLoadError(null)).toBe(false)
+  })
+
+  it('retries truncated responses', () => {
+    expect(
+      isRetryableModelLoadError(new ModelResponseTruncatedError('不完整')),
+    ).toBe(true)
+  })
+})
+
+describe('withModelLoadResilience attempt index', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('passes the zero-based attempt index so retries can bypass the cache', async () => {
+    const seen: number[] = []
+    let attempts = 0
+    const promise = withModelLoadResilience(async (attemptIndex) => {
+      seen.push(attemptIndex)
+      attempts += 1
+      if (attempts === 1) {
+        throw new ModelResponseTruncatedError('模型响应不完整。')
+      }
+      return attemptIndex
+    })
+
+    await vi.advanceTimersByTimeAsync(MODEL_LOAD_RETRY_DELAYS_MS[0])
+    await expect(promise).resolves.toBe(1)
+    expect(seen).toEqual([0, 1])
   })
 })
 
@@ -263,6 +297,31 @@ describe('readModelResponseBuffer stall guard', () => {
     await expectation
     expect(cancel).toHaveBeenCalled()
   })
+
+  it('rejects a truncated body that lies about succeeding', async () => {
+    const reads = [
+      { done: false, value: new Uint8Array([1, 2, 3]) },
+      { done: true, value: undefined },
+    ]
+    let index = 0
+    const response = {
+      headers: new Headers({ 'content-length': '1024' }),
+      body: {
+        getReader: () => ({
+          read: () => Promise.resolve(reads[index++] ?? { done: true, value: undefined }),
+          cancel: vi.fn(async () => undefined),
+        }),
+      },
+    } as unknown as Response
+
+    const promise = readModelResponseBuffer(
+      response,
+      undefined,
+      () => undefined,
+      'network',
+    )
+    await expect(promise).rejects.toThrow(ModelResponseTruncatedError)
+  })
 })
 
 describe('requestModelResponse', () => {
@@ -285,5 +344,17 @@ describe('requestModelResponse', () => {
     await expect(promise).rejects.toSatisfy(
       (error: Error & { status?: number }) => error.status === 503,
     )
+  })
+
+  it('sends cache no-cache only when bypassCache is set', async () => {
+    const fetchMock = vi.fn(async () => new Response('ok', { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+    await requestModelResponse('https://example.test/model.glb', undefined, undefined, false)
+    await requestModelResponse('https://example.test/model.glb', undefined, undefined, true)
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    const [, plainInit] = fetchMock.mock.calls[0] as [string, RequestInit & { cache?: RequestCache }]
+    const [, bypassInit] = fetchMock.mock.calls[1] as [string, RequestInit & { cache?: RequestCache }]
+    expect(plainInit.cache).toBeUndefined()
+    expect(bypassInit.cache).toBe('no-cache')
   })
 })

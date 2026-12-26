@@ -38,6 +38,7 @@ import {
   MODEL_BODY_STALL_TIMEOUT_MS,
   MODEL_FETCH_TIMEOUT_MS,
   ModelLoadTransientError,
+  ModelResponseTruncatedError,
   fetchWithConnectTimeout,
   withModelLoadResilience,
 } from './model-load-resilience'
@@ -123,11 +124,17 @@ export async function requestModelResponse(
   modelUrl: string,
   signal?: AbortSignal,
   onSource?: (source: Exclude<ModelLoadSource, 'memory-cache'>) => void,
+  bypassCache?: boolean,
 ): Promise<ModelResponse> {
   onSource?.('network')
   const response = await fetchWithConnectTimeout(
     modelUrl,
-    { priority: 'high' },
+    {
+      priority: 'high',
+      // Retry attempts after a truncated response must not hit the same
+      // (possibly poisoned) HTTP cache entry again.
+      ...(bypassCache ? { cache: 'no-cache' as RequestCache } : {}),
+    },
     signal,
     MODEL_FETCH_TIMEOUT_MS,
   )
@@ -207,6 +214,14 @@ export async function readModelResponseBuffer(
   for (const chunk of chunks) {
     combined.set(chunk, offset)
     offset += chunk.byteLength
+  }
+  if (totalBytes !== null && loadedBytes !== totalBytes) {
+    // A truncated body that "succeeded" (WebKit can serve half of an
+    // interrupted transfer from its cache). Fail loudly so the resilience
+    // layer retries with the HTTP cache bypassed.
+    throw new ModelResponseTruncatedError(
+      `模型响应不完整（${loadedBytes}/${totalBytes} 字节）。`,
+    )
   }
   if (totalBytes === null) {
     onProgress({
@@ -640,7 +655,7 @@ export class ViewerController {
         // Connect timeout + body stall timeout + bounded retries, so a
         // flaky Wi-Fi link degrades to "slower" instead of "dead spinner".
         buffer = await withModelLoadResilience(
-          async () => {
+          async (attemptIndex) => {
             const { response, source } = await requestModelResponse(
               descriptor.modelUrl,
               signal,
@@ -652,6 +667,7 @@ export class ViewerController {
                   totalBytes: null,
                 })
               },
+              attemptIndex > 0,
             )
             return await readModelResponseBuffer(
               response,

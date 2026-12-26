@@ -28,10 +28,27 @@ export class ModelLoadTransientError extends Error {
   }
 }
 
+/**
+ * The response body ended before the declared Content-Length. A flaky Wi-Fi
+ * link (or a WebKit disk-cache quirk) can leave a truncated GLB that parses
+ * like a success; treating it as retryable and bypassing the HTTP cache on
+ * the next attempt is what turns "permanently broken until someone clears
+ * Safari data" into automatic recovery.
+ */
+export class ModelResponseTruncatedError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'ModelResponseTruncatedError'
+  }
+}
+
 type ModelFetchError = Error & { status?: number }
 
 export function isRetryableModelLoadError(error: unknown): boolean {
-  if (error instanceof ModelLoadTransientError) {
+  if (
+    error instanceof ModelLoadTransientError ||
+    error instanceof ModelResponseTruncatedError
+  ) {
     return true
   }
   if (error instanceof TypeError) {
@@ -58,16 +75,18 @@ function delay(ms: number, signal?: AbortSignal): Promise<void> {
 
 /**
  * Run a model load attempt, retrying transient failures (connect/stall
- * timeouts, network errors, 5xx/429). Aborting the outer signal always wins:
- * a stale load (user switched animals, viewer disposed) propagates immediately.
+ * timeouts, network errors, 5xx/429, truncated responses). The current zero
+ * based attempt index is passed to the callback so retries can bypass the
+ * HTTP cache. Aborting the outer signal always wins: a stale load (user
+ * switched animals, viewer disposed) propagates immediately.
  */
 export async function withModelLoadResilience<T>(
-  attempt: () => Promise<T>,
+  attempt: (attemptIndex: number) => Promise<T>,
   signal?: AbortSignal,
 ): Promise<T> {
   for (let index = 0; ; index += 1) {
     try {
-      return await attempt()
+      return await attempt(index)
     } catch (error: unknown) {
       if (signal?.aborted) {
         throw error
