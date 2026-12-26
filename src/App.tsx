@@ -2535,7 +2535,6 @@ function MuseumApp({
                 type="button"
               >
                 <Info aria-hidden="true" size={16} strokeWidth={2.1} />
-                <span>{messages.creatorBrand}</span>
               </button>
               <EntryBadge />
             </div>

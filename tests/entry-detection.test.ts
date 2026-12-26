@@ -10,6 +10,10 @@ describe('isMuseumEntryHostname', () => {
     expect(isMuseumEntryHostname('museum.jasonteam.top')).toBe(true)
   })
 
+  it('accepts the LAN Caddy IP opened directly', () => {
+    expect(isMuseumEntryHostname('192.168.31.172')).toBe(true)
+  })
+
   it('rejects localhost, loopback and empty hosts', () => {
     expect(isMuseumEntryHostname('localhost')).toBe(false)
     expect(isMuseumEntryHostname('127.0.0.1')).toBe(false)

@@ -3,9 +3,11 @@ export type MuseumEntryKind = 'lan' | 'cloud'
 /**
  * The entry badge is only meaningful when the museum is served from its own
  * public / LAN domain; local review, e2e and prerender hosts stay badge-free.
+ * The bare LAN IP is included because family devices sometimes open the site
+ * by IP directly (see docs/deploy-mach.md for the LAN entry).
  */
 export function isMuseumEntryHostname(hostname: string): boolean {
-  return hostname.endsWith('.jasonteam.top')
+  return hostname.endsWith('.jasonteam.top') || hostname === '192.168.31.172'
 }
 
 /**
