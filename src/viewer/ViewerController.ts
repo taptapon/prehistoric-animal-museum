@@ -226,18 +226,24 @@ export async function requestModelResponse(
   modelUrl: string,
   signal?: AbortSignal,
   onSource?: (source: Exclude<ModelLoadSource, 'memory-cache'>) => void,
-  bypassCache?: boolean,
+  retryIndex?: number,
 ): Promise<ModelResponse> {
   onSource?.('network')
+  // Retry attempts must not hit a possibly-poisoned HTTP cache entry again.
+  // `cache: 'reload'` alone is not enough: WebKit ignores it on many iOS
+  // versions, so retries also append a one-off query param — a changed URL
+  // can never be satisfied from the existing cache entry.
+  const cacheBustedUrl =
+    retryIndex !== undefined && retryIndex > 0
+      ? `${modelUrl}${modelUrl.includes('?') ? '&' : '?'}_r=${retryIndex}`
+      : modelUrl
   const response = await fetchWithConnectTimeout(
-    modelUrl,
+    cacheBustedUrl,
     {
       priority: 'high',
-      // Retry attempts after a truncated response must not hit the same
-      // (possibly poisoned) HTTP cache entry again. `reload` ignores the
-      // cache entirely — `no-cache` would still accept the poisoned entry
-      // whenever its validator matches the origin.
-      ...(bypassCache ? { cache: 'reload' as RequestCache } : {}),
+      ...(retryIndex !== undefined && retryIndex > 0
+        ? { cache: 'reload' as RequestCache }
+        : {}),
     },
     signal,
     MODEL_FETCH_TIMEOUT_MS,
@@ -1709,7 +1715,7 @@ export class ViewerController {
                   totalBytes: null,
                 })
               },
-              attemptIndex > 0,
+              attemptIndex,
             )
             const buf = await readModelResponseBuffer(
               response,

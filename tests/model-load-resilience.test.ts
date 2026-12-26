@@ -346,15 +346,19 @@ describe('requestModelResponse', () => {
     )
   })
 
-  it('sends cache no-cache only when bypassCache is set', async () => {
+  it('cache-busts the URL on retries but not the first attempt', async () => {
     const fetchMock = vi.fn(async () => new Response('ok', { status: 200 }))
     vi.stubGlobal('fetch', fetchMock)
-    await requestModelResponse('https://example.test/model.glb', undefined, undefined, false)
-    await requestModelResponse('https://example.test/model.glb', undefined, undefined, true)
-    expect(fetchMock).toHaveBeenCalledTimes(2)
-    const [, plainInit] = fetchMock.mock.calls[0] as [string, RequestInit & { cache?: RequestCache }]
-    const [, bypassInit] = fetchMock.mock.calls[1] as [string, RequestInit & { cache?: RequestCache }]
-    expect(plainInit.cache).toBeUndefined()
-    expect(bypassInit.cache).toBe('reload')
+    await requestModelResponse('https://example.test/model.glb', undefined, undefined, 0)
+    await requestModelResponse('https://example.test/model.glb', undefined, undefined, 1)
+    await requestModelResponse('https://example.test/model.glb', undefined, undefined, 2)
+    expect(fetchMock).toHaveBeenCalledTimes(3)
+    const [firstUrl] = fetchMock.mock.calls[0] as [string, RequestInit & { cache?: RequestCache }]
+    const [secondUrl] = fetchMock.mock.calls[1] as [string, RequestInit & { cache?: RequestCache }]
+    const [thirdUrl] = fetchMock.mock.calls[2] as [string, RequestInit & { cache?: RequestCache }]
+    expect(firstUrl).toBe('https://example.test/model.glb')
+    expect(secondUrl).toBe('https://example.test/model.glb?_r=1')
+    expect(thirdUrl).toBe('https://example.test/model.glb?_r=2')
+    expect((fetchMock.mock.calls[1] as unknown[])[1]).toMatchObject({ cache: 'reload' })
   })
 })
