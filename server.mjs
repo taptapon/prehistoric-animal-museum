@@ -86,6 +86,12 @@ function sendNotFound(response) {
 
 const server = createServer((request, response) => {
   const requestUrl = new URL(request.url ?? '/', `http://${request.headers.host ?? 'localhost'}`)
+  // 2026-12-26 排障临时观测：每请求一行(status/bytes 在 finish 时补齐)。
+  response.on('finish', () => {
+    console.log(
+      `${new Date().toISOString()} ${request.socket.remoteAddress} ${request.method} ${request.url} -> ${response.statusCode}`,
+    )
+  })
 
   if (!requestUrl.pathname.startsWith(base)) {
     response.writeHead(302, { Location: base })

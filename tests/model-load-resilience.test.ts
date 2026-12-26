@@ -355,6 +355,6 @@ describe('requestModelResponse', () => {
     const [, plainInit] = fetchMock.mock.calls[0] as [string, RequestInit & { cache?: RequestCache }]
     const [, bypassInit] = fetchMock.mock.calls[1] as [string, RequestInit & { cache?: RequestCache }]
     expect(plainInit.cache).toBeUndefined()
-    expect(bypassInit.cache).toBe('no-cache')
+    expect(bypassInit.cache).toBe('reload')
   })
 })

@@ -53,6 +53,7 @@ import {
   type Quaternion,
 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import {
@@ -233,8 +234,10 @@ export async function requestModelResponse(
     {
       priority: 'high',
       // Retry attempts after a truncated response must not hit the same
-      // (possibly poisoned) HTTP cache entry again.
-      ...(bypassCache ? { cache: 'no-cache' as RequestCache } : {}),
+      // (possibly poisoned) HTTP cache entry again. `reload` ignores the
+      // cache entirely — `no-cache` would still accept the poisoned entry
+      // whenever its validator matches the origin.
+      ...(bypassCache ? { cache: 'reload' as RequestCache } : {}),
     },
     signal,
     MODEL_FETCH_TIMEOUT_MS,
@@ -333,6 +336,25 @@ export async function readModelResponseBuffer(
     })
   }
   return combined.buffer
+}
+
+async function parseModelBuffer(
+  buf: ArrayBuffer,
+  descriptor: ViewerModelDescriptor,
+  signal?: AbortSignal,
+): Promise<GLTF> {
+  signal?.throwIfAborted()
+  const resourceBase = new URL('.', new URL(descriptor.modelUrl, window.location.href)).href
+  // Each request gets its own loader. Rapid selections can leave an older
+  // parse finishing after its AbortSignal fires; isolating loader state
+  // keeps that stale work from affecting the latest requested model.
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+  const gltf = await loader.parseAsync(buf, resourceBase)
+  if (signal?.aborted) {
+    disposeObject3D(gltf.scene)
+    signal.throwIfAborted()
+  }
+  return gltf
 }
 
 export interface ViewerControllerOptions {
@@ -1665,12 +1687,16 @@ export class ViewerController {
   ): Promise<StagedViewerModel> {
     try {
       let loadSource: ModelLoadSource = 'memory-cache'
+      let gltf: GLTF
       let buffer = this.options.modelCache?.get(descriptor.modelUrl) ?? null
       if (buffer === null) {
         const requestStartedAt = performance.now()
         // Connect timeout + body stall timeout + bounded retries, so a
         // flaky Wi-Fi link degrades to "slower" instead of "dead spinner".
-        buffer = await withModelLoadResilience(
+        // Parsing runs inside the retry unit too: a poisoned cache entry can
+        // hand back a "successful" 200 whose bytes don't decode, and the only
+        // way out is to re-request with the HTTP cache bypassed.
+        const loaded = await withModelLoadResilience(
           async (attemptIndex) => {
             const { response, source } = await requestModelResponse(
               descriptor.modelUrl,
@@ -1685,15 +1711,20 @@ export class ViewerController {
               },
               attemptIndex > 0,
             )
-            return await readModelResponseBuffer(
+            const buf = await readModelResponseBuffer(
               response,
               signal,
               onProgress,
               source,
             )
+            signal?.throwIfAborted()
+            const parsed = await parseModelBuffer(buf, descriptor, signal)
+            return { buf, parsed }
           },
           signal,
         )
+        buffer = loaded.buf
+        gltf = loaded.parsed
         signal?.throwIfAborted()
         loadSource = readCompletedModelSource(
           descriptor.modelUrl,
@@ -1715,18 +1746,9 @@ export class ViewerController {
           source: 'memory-cache',
           totalBytes: buffer.byteLength,
         })
+        gltf = await parseModelBuffer(buffer, descriptor, signal)
       }
       signal?.throwIfAborted()
-      const resourceBase = new URL('.', new URL(descriptor.modelUrl, window.location.href)).href
-      // Each request gets its own loader. Rapid selections can leave an older
-      // parse finishing after its AbortSignal fires; isolating loader state
-      // keeps that stale work from affecting the latest requested model.
-      const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-      const gltf = await loader.parseAsync(buffer, resourceBase)
-      if (signal?.aborted) {
-        disposeObject3D(gltf.scene)
-        signal.throwIfAborted()
-      }
 
       gltf.animations = preparePterosaurMotion(gltf.scene, descriptor.id, gltf.animations)
       const modelRoot = gltf.scene
