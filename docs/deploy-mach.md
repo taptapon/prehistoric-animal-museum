@@ -25,7 +25,7 @@
 出门：museum.jasonteam.top → CF 边缘 → cloudflared 隧道 → 127.0.0.1:8790
 ```
 
-- **Caddyfile 第四站点块**：`~/etc/caddy/Caddyfile` 里 `museum.jasonteam.top`（bind 192.168.31.172，DNS-01 证书独立签发，reverse_proxy 127.0.0.1:8790，`header_up X-Entry-Via lan`）。2026-11-23 实测：证书 LE（至 2027-02-20）、首页 200 ~32ms。
+- **Caddyfile 第四站点块**：`~/etc/caddy/Caddyfile` 里 `museum.jasonteam.top`（bind 192.168.31.172，DNS-01 证书独立签发，reverse_proxy 127.0.0.1:8790，`header_up X-Entry-Via lan`）。2026-11-23 实测：证书 LE（至 2027-02-20）、首页 200 ~32ms。2026-12-26 加访问日志 `~/etc/caddy/access-museum.log`（20MiB×2 滚动，排查内网路加载失败：请求未到 vs 传输中断）。
 - **内网路无 Access 门禁**（同 stock 口径：家庭 WiFi 可信，在家省 OTP）；出门走 CF 隧道照旧 OTP。
 - **路由器侧**：小米路由自定义 hosts 增第三行 `192.168.31.172 museum.jasonteam.top`（精确匹配，必须写完整子域；该路由重启有丢配置前科，动/重启后与静态绑定一并复核）。
 - **验证**：`curl --resolve museum.jasonteam.top:443:192.168.31.172 https://museum.jasonteam.top/` → 200。

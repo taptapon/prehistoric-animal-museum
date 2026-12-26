@@ -34,6 +34,13 @@ import {
 } from './camera-fit'
 import { disposeObject3D } from './dispose'
 import type { ModelCache } from './model-cache'
+import {
+  MODEL_BODY_STALL_TIMEOUT_MS,
+  MODEL_FETCH_TIMEOUT_MS,
+  ModelLoadTransientError,
+  fetchWithConnectTimeout,
+  withModelLoadResilience,
+} from './model-load-resilience'
 import { createModelPreviewPresentationSignature } from './model-preview-contract'
 import {
   MODEL_PREVIEW_CAMERA_FIELD_OF_VIEW_DEGREES,
@@ -118,12 +125,18 @@ export async function requestModelResponse(
   onSource?: (source: Exclude<ModelLoadSource, 'memory-cache'>) => void,
 ): Promise<ModelResponse> {
   onSource?.('network')
-  const response = await fetch(modelUrl, {
-    priority: 'high',
-    ...(signal ? { signal } : {}),
-  })
+  const response = await fetchWithConnectTimeout(
+    modelUrl,
+    { priority: 'high' },
+    signal,
+    MODEL_FETCH_TIMEOUT_MS,
+  )
   if (!response.ok) {
-    throw new Error(`模型请求失败（${response.status}）。`)
+    const error = new Error(`模型请求失败（${response.status}）。`) as Error & {
+      status?: number
+    }
+    error.status = response.status
+    throw error
   }
   return { response, source: 'network' }
 }
@@ -158,7 +171,23 @@ export async function readModelResponseBuffer(
 
   while (true) {
     signal?.throwIfAborted()
-    const { done, value } = await reader.read()
+    // A half-dead Wi-Fi link can stop delivering bytes without ever closing
+    // the stream; bail out after a silent window so the retry loop in
+    // `withModelLoadResilience` gets a chance to re-request the model.
+    let stallTimer: ReturnType<typeof setTimeout> | undefined
+    const { done, value } = await Promise.race([
+      reader.read(),
+      new Promise<never>((_, reject) => {
+        stallTimer = setTimeout(() => {
+          void reader.cancel().catch(() => undefined)
+          reject(new ModelLoadTransientError('模型传输停滞。'))
+        }, MODEL_BODY_STALL_TIMEOUT_MS)
+      }),
+    ]).finally(() => {
+      if (stallTimer !== undefined) {
+        clearTimeout(stallTimer)
+      }
+    })
     if (done) {
       break
     }
@@ -608,23 +637,30 @@ export class ViewerController {
       let buffer = this.options.modelCache?.get(descriptor.modelUrl) ?? null
       if (buffer === null) {
         const requestStartedAt = performance.now()
-        const { response, source } = await requestModelResponse(
-          descriptor.modelUrl,
-          signal,
-          (pendingSource) => {
-            onProgress?.({
-              fromCache: pendingSource !== 'network',
-              loadedBytes: 0,
-              source: pendingSource,
-              totalBytes: null,
-            })
+        // Connect timeout + body stall timeout + bounded retries, so a
+        // flaky Wi-Fi link degrades to "slower" instead of "dead spinner".
+        buffer = await withModelLoadResilience(
+          async () => {
+            const { response, source } = await requestModelResponse(
+              descriptor.modelUrl,
+              signal,
+              (pendingSource) => {
+                onProgress?.({
+                  fromCache: pendingSource !== 'network',
+                  loadedBytes: 0,
+                  source: pendingSource,
+                  totalBytes: null,
+                })
+              },
+            )
+            return await readModelResponseBuffer(
+              response,
+              signal,
+              onProgress,
+              source,
+            )
           },
-        )
-        buffer = await readModelResponseBuffer(
-          response,
           signal,
-          onProgress,
-          source,
         )
         signal?.throwIfAborted()
         loadSource = readCompletedModelSource(
