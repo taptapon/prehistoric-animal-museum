@@ -47,7 +47,6 @@ import {
 } from './components/AnimalCollectionSheet'
 import { AboutDrawer } from './components/AboutDrawer'
 import { EntryBadge } from './components/EntryBadge'
-import { GitHubStarPrompt } from './components/GitHubStarPrompt'
 import { IconButton } from './components/IconButton'
 import { LanguageMenu } from './components/LanguageMenu'
 import {
@@ -2985,17 +2984,6 @@ function MuseumApp({
           </button>
         </aside>
       ) : null}
-
-      <GitHubStarPrompt
-        blocked={
-          focusMode ||
-          overlayOpen ||
-          modelDataNotice !== null ||
-          loadSnapshot.phase !== 'idle' ||
-          narrationSnapshot.playback === 'playing'
-        }
-        start={loadSnapshot.readyAnimalId !== null}
-      />
 
       <p aria-atomic="true" aria-live="polite" className="sr-only" role="status">
         {liveMessage}

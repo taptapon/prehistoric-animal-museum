@@ -2,8 +2,7 @@
 .museum-experience--flight .animal-navigation,
 .museum-experience--flight .stage-actions,
 .museum-experience--flight .model-gesture-hint,
-.museum-experience--flight .model-data-notice,
-.museum-experience--flight .github-star-toast { display: none !important; }
+.museum-experience--flight .model-data-notice { display: none !important; }
 .museum-experience--flight .stage-panel { position: fixed !important; inset: 0; z-index: 2; overflow: hidden; }
 .museum-experience--flight .model-viewport { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto; }
 .museum-experience--flight .viewer-canvas { cursor: default; }

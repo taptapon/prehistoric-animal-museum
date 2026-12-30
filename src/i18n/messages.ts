@@ -171,13 +171,6 @@ const zhCN = {
     museum: '史前动物博物馆官方网站',
     personalSite: 'Leon 的个人官网',
   },
-  star: {
-    label: '支持这座博物馆',
-    title: '喜欢这座小博物馆吗？',
-    body: '可以去 GitHub 点一颗 Star，帮助更多家庭看到它。',
-    open: '去 GitHub',
-    dismiss: '暂时不用',
-  },
   parent: {
     eyebrow: '一起了解更多',
     title: '给家长的资料',
@@ -386,13 +379,6 @@ const en = {
       'Prehistoric Animal Museum is made and maintained by Leon Made This. Use these addresses to verify the official project and its creator.',
     museum: 'Official Prehistoric Animal Museum',
     personalSite: "Leon's personal website",
-  },
-  star: {
-    label: 'Support this museum',
-    title: 'Enjoying this little museum?',
-    body: 'A Star on GitHub can help more families find it.',
-    open: 'Open GitHub',
-    dismiss: 'Not now',
   },
   parent: {
     eyebrow: 'Explore together',
