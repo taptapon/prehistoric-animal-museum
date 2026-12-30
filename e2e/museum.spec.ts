@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { MODEL_LOAD_RETRY_DELAYS_MS } from '../src/viewer/model-load-resilience'
 
 const nestedPath = '/prehistoric-animal-museum/'
 
@@ -144,7 +145,7 @@ test('selects an animal from the full guide and shows loading and retry feedback
 test('shows a distinct stage loader while the first animal is arriving', async ({
   page,
 }) => {
-  await page.route('**/*.glb', async (route) => {
+  await page.route('**/*.glb*', async (route) => {
     await new Promise((resolve) => {
       setTimeout(resolve, 850)
     })
@@ -221,10 +222,11 @@ test('keeps the current exhibit on failure and succeeds when the visitor retries
 test('shows the poster for an initial model failure and succeeds on explicit retry', async ({
   page,
 }) => {
-  let firstModelRequest = true
-  await page.route('**/*.glb', async (route) => {
-    if (firstModelRequest) {
-      firstModelRequest = false
+  let modelRequestCount = 0
+  const automaticAttemptCount = MODEL_LOAD_RETRY_DELAYS_MS.length + 1
+  await page.route('**/*.glb*', async (route) => {
+    modelRequestCount += 1
+    if (modelRequestCount <= automaticAttemptCount) {
       await route.fulfill({
         body: 'deterministic model request failure',
         contentType: 'text/plain',

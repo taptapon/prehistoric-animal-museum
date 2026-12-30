@@ -125,7 +125,7 @@ test('an English locale path wins for this visit without overwriting a saved cho
     ({ key, value }) => window.localStorage.setItem(key, value),
     { key: localeStorageKey, value: 'zh-CN' },
   )
-  await page.route('**/*.glb', (route) => route.abort())
+  await page.route('**/*.glb*', (route) => route.abort())
 
   const response = await page.goto('./en/')
   expect(response?.ok()).toBe(true)
@@ -155,7 +155,7 @@ test('an English locale path wins for this visit without overwriting a saved cho
 test('lets Tab and Shift+Tab leave the language menu naturally', async ({
   page,
 }) => {
-  await page.route('**/*.glb', (route) => route.abort())
+  await page.route('**/*.glb*', (route) => route.abort())
   await page.goto('./en/')
   await waitForMuseumShell(page, 'Stegosaurus')
 
@@ -167,7 +167,7 @@ test('lets Tab and Shift+Tab leave the language menu naturally', async ({
   await expect(menu).toBeVisible()
   await page.keyboard.press('Tab')
   await expect(menu).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Share Stegosaurus' })).toBeFocused()
+  await expect(page.getByRole('button', { name: 'Search animals' })).toBeFocused()
 
   await trigger.press('ArrowDown')
   await expect(
@@ -354,7 +354,7 @@ test('localises initial loading and recoverable model errors in English', async 
   page,
 }) => {
   let firstModelRequest = true
-  await page.route('**/*.glb', async (route) => {
+  await page.route('**/*.glb*', async (route) => {
     if (firstModelRequest) {
       firstModelRequest = false
       await new Promise((resolve) => setTimeout(resolve, 650))
