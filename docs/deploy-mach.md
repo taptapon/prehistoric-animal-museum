@@ -39,6 +39,44 @@
 | `com.jianghong.museum.webapp` | `~/.local/bin/node server.mjs dist --port 8790 --host 127.0.0.1 --cache-hashed-assets`（WorkingDirectory = 仓根） | `~/.local/share/museum-mach/webapp.log` |
 | `com.jianghong.museum.cloudflared` | `cloudflared tunnel --config ~/.cloudflared/museum.yml run f57ffbdf-…` | `~/.local/share/museum-mach/cloudflared.log` |
 
+## 桌面启动器（macOS 26 Apps 主列表）
+
+2027-01-01 登记。两只本地启动器都是 AppleScript applet，只执行同一职责：确认静态服务可用后打开浏览器。
+
+| App | Bundle ID | Apps 类别 | 实际入口 |
+| --- | --- | --- | --- |
+| `/Applications/史前动物博物馆.app` | `top.jasonteam.prehistoric-animal-museum` | `public.app-category.entertainment` / 娱乐 | `~/.local/bin/museum-start.sh` |
+| `/Applications/健身动作库.app` | `top.jasonteam.fitness-action-library` | `public.app-category.healthcare-fitness` / 保健与健身 | `~/.local/bin/exercises-start.sh` |
+
+**症状与原因**：macOS 26 用 `com.apple.apps.launcher`（Apps 视图）取代旧 Launchpad。Spotlight 能搜到 `/Applications` 里的 app，不代表它会进入 Apps 视图下方的主列表/分类区。两只 applet 原始 `Info.plist` 都缺 `CFBundleIdentifier` 和 `LSApplicationCategoryType`；补齐后重签名并刷新索引，史前动物博物馆已确认进入主列表。
+
+**修复模板**（替换 app 名、bundle id 和类别后逐只执行）：
+
+```sh
+APP="/Applications/<app-name>.app"
+PLIST="$APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c 'Add :CFBundleIdentifier string top.jasonteam.<slug>' "$PLIST"
+/usr/libexec/PlistBuddy -c 'Add :LSApplicationCategoryType string <public.app-category.*>' "$PLIST"
+codesign --force --deep --sign - "$APP"
+codesign --verify --deep --strict --verbose=2 "$APP"
+plutil -lint "$PLIST"
+```
+
+刷新系统视图：
+
+```sh
+LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+APP="/Applications/<app-name>.app"
+"$LSREG" -f "$APP"
+mdimport "$APP"
+mdls -name kMDItemCFBundleIdentifier -name kMDItemAppStoreCategory "$APP"
+killall Dock
+```
+
+**验证判据**：`mdls` 返回新 bundle id 和中文类别，`codesign --verify` 通过，且 Apps 视图主列表/分类区能看到该 app；仅 Spotlight 搜索命中不算通过。
+
+**回滚**：从修改前 plist 备份恢复，重跑 `codesign --force --deep --sign - "$APP"`、`lsregister -f` 和 `mdimport`，再重启 Dock。2027-01-01 的临时备份在 `/tmp` 下，重启后不可依赖；长期回滚应按上方字段反向删除或改成既有值。
+
 ## 内容更新流程
 
 仓内 `npm run build` 重建 `dist/` 即完成发布——server.mjs 每请求读盘，公网**即时生效**，无需重启任何 LaunchAgent。构建即完整发布门禁（validate + tsc + build + 边界扫描）。
